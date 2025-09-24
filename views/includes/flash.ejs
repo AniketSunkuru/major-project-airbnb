@@ -1,0 +1,21 @@
+<!-- flash msg is written in "listing.js" from there it redirect to 
+"/listings"(index.ejs) it includes boilerplate & in boilerplateit 
+it include "flash.ejs" from here we can display the msg -->
+
+<!-- checks if key is success and the sucess array is not empty -->
+ <%if(success && success.length){%>
+    <div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <!-- shows the success key message -->
+         <%=success%>
+    </div>
+ <%}%>
+
+<!-- For error -->
+  <%if(error && error.length){%>
+    <div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <!-- success is the key -->
+         <%=error%>
+    </div>
+ <%}%>
