@@ -28,6 +28,9 @@ router.route("/")
 //3.new Route
 router.get("/new",isLoggedIn,listingController.renderNewForm);
 
+//search Route(place above show route as express thinks search as a id)
+router.get("/search",isLoggedIn,listingController.searchListings);
+
 router.route("/:id")
     //2.show Route
     .get(wrapAsync(listingController.showListing))

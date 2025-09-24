@@ -79,11 +79,15 @@
                         <p class="starability-result card-text" data-rating="<%=review.rating%>"></p>
                         <p class="card-text"><%=review.comment%></p>
                     </div>
-                    
-                    <form action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE" method="POST" class="mb-3">
-                        <button class="btn btn-sm btn-dark">Delete</button>
-                    </form>
+            
+                <!-- the review delete options only shows to the author of review -->
+                    <% if (currUser && review.author.equals(currUser._id)) { %>
+                        <form action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE" method="POST" class="mb-3">
+                            <button class="btn btn-sm btn-dark">Delete</button>
+                        </form>
+                    <% } %>
                 </div>
+
             <%}%>
             </div>
         <%}%>

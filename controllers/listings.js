@@ -106,3 +106,23 @@ module.exports.destroyListing = async (req, res) => {
   req.flash("success", " Listing DEleted");
   res.redirect("/listings");
 };
+
+module.exports.searchListings = async(req,res)=>{
+  const{q} = req.query;
+
+  if (!q) {
+        req.flash("error", "Please enter something to search!");
+        return res.redirect("/listings");
+    }
+  // Find listings where the title, location, or country matches the query
+  const listings = await Listing.find({
+  // $regex: q: Finds any listing where the title contains the search query q.
+  // $options: "i": Makes the search case-insensitive.
+    $or:[
+      {title:{ $regex: q, $options: 'i' }},
+      {location:{ $regex: q, $options: 'i' }},
+      {country:{ $regex: q, $options: 'i' }},
+    ],
+  });
+  res.render("listings/index.ejs",{allListings:listings});
+}
